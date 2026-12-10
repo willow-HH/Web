@@ -29,6 +29,6 @@ public class AdminLoginDTO {
      *   由 GlobalExceptionHandler 转成统一的 Result.error，不会去查数据库。
      */
     @NotBlank(message = "请输入密码")
-    @Pattern(regexp = PasswordRule.REGEX, message = PasswordRule.MESSAGE)
+//    @Pattern(regexp = PasswordRule.REGEX, message = PasswordRule.MESSAGE)
     private String password;
 }

@@ -9,8 +9,18 @@ package com.shiguang.takeout.common;
  * 好处：业务代码只关心「什么时候该拦」，不关心「怎么返回给前端」。
  */
 public class BusinessException extends RuntimeException {
+    private Integer code;
+
+    public BusinessException(Integer code, String message) {
+        super(message);
+        this.code = code;
+    }
 
     public BusinessException(String message) {
-        super(message);
+        this(4001, message);
+    }
+
+    public Integer getCode() {
+        return code;
     }
 }
