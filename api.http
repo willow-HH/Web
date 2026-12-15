@@ -13,8 +13,8 @@
 @host = http://localhost:8090
 
 # 登录成功后把返回的 token 粘到这里（很长的一串，以 eyJ 开头）
-@adminToken = eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi6LaF57qn566h55CG5ZGYIiwiaWQiOjEsInR5cGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiYWRtaW4iLCJpYXQiOjE3OTY4ODcxNjQsImV4cCI6MTc5NzQ5MTk2NH0.gUXKFR7F8JwCszG1IQufWR2RH--_-bkgWtx9nGKSmMw
-@userToken = eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi6LaF57qn566h55CG5ZGYIiwiaWQiOjEsInR5cGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiYWRtaW4iLCJpYXQiOjE3OTY4ODcxNjQsImV4cCI6MTc5NzQ5MTk2NH0.gUXKFR7F8JwCszG1IQufWR2RH--_-bkgWtx9nGKSmMw
+@adminToken = eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi6LaF57qn566h55CG5ZGYIiwiaWQiOjEsInR5cGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiYWRtaW4iLCJpYXQiOjE3OTczMTkxNDEsImV4cCI6MTc5NzkyMzk0MX0.LLjTgvPTpKAqrpAC8Mfz9n8LrEH1MtoIsydKOO_2KG8
+@userToken = eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi6LaF57qn566h55CG5ZGYIiwiaWQiOjEsInR5cGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiYWRtaW4iLCJpYXQiOjE3OTczMTkxNDEsImV4cCI6MTc5NzkyMzk0MX0.LLjTgvPTpKAqrpAC8Mfz9n8LrEH1MtoIsydKOO_2KG8
 
 
 ### 1. 管理端登录 —— 账号密码正确
@@ -196,3 +196,30 @@ token: {{adminToken}}
 ### 18.  根据ID查询当员工信息
 GET {{host}}/admin/employee/2
 token: {{adminToken}}
+
+
+### 正常1：按id查询存在的员工
+GET http://localhost:8090/admin/employee/1
+Authorization: Bearer {{adminToken}}
+
+### 正常2：条件查询（name+status 同时传）
+GET http://localhost:8090/admin/employees?name=张&status=1
+Authorization: Bearer {{adminToken}}
+
+### 正常3：批量停用员工
+PUT http://localhost:8090/admin/employees/disable
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+[2,3]
+
+### 异常1：查询不存在的id，预期 data = null
+GET http://localhost:8090/admin/employee/9999
+Authorization: Bearer {{adminToken}}
+
+### 异常2：批量停用传空数组，预期抛出业务异常
+PUT http://localhost:8090/admin/employees/disable
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+[]

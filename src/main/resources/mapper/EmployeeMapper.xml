@@ -16,6 +16,32 @@
         select * from employee where id = #{id}
     </select>
 
+
+    <!-- 条件查询，四种组合 -->
+    <select id="listByCondition" resultType="com.shiguang.takeout.entity.Employee">
+        select id, name, username, status, create_time, update_time
+        from employee
+        <where>
+            <if test="name != null">
+                name like concat('%', #{name}, '%')
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+        </where>
+    </select>
+
+    <!-- 批量停用 -->
+    <update id="batchDisable">
+        update employee set status = 0
+        where id in
+        <foreach collection="idList" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </update>
+
+
+
     <!--
       新增账号。
       useGeneratedKeys="true" keyProperty="id"：插入后把自增主键回填到 employee.id，

@@ -3,6 +3,8 @@ package com.shiguang.takeout.mapper;
 import com.shiguang.takeout.entity.Employee;
 import org.apache.ibatis.annotations.Param;
 
+import java.util.List;
+
 /**
  * 员工账号数据访问
  *
@@ -25,6 +27,11 @@ public interface EmployeeMapper {
 
     /** 动态更新，只更新传了值的字段（改密码时只传 id + password） */
     int update(Employee employee);
+
+    // 原有你的方法保留不动，只加下面两个
+    List<Employee> listByCondition(@Param("name") String name, @Param("status") Integer status);
+    void batchDisable(@Param("idList") List<Long> idList);
+
 
     /** 统计同名账号数量，用于注册时的账号查重 */
     int countByUsername(@Param("username") String username, @Param("excludeId") Long excludeId);
