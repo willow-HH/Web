@@ -33,6 +33,10 @@ public interface EmployeeMapper {
     void batchDisable(@Param("idList") List<Long> idList);
 
 
+
+
+    void updateStatusById(Long id, Integer status);
+
     /** 统计同名账号数量，用于注册时的账号查重 */
     int countByUsername(@Param("username") String username, @Param("excludeId") Long excludeId);
 }

@@ -30,15 +30,16 @@
             </if>
         </where>
     </select>
-
-    <!-- 批量停用 -->
+    <!-- 批量停用，排除 id=1 超级管理员 -->
     <update id="batchDisable">
         update employee set status = 0
         where id in
         <foreach collection="idList" item="item" open="(" separator="," close=")">
             #{item}
         </foreach>
+        and id != 1
     </update>
+
 
 
 

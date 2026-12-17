@@ -13,8 +13,8 @@
 @host = http://localhost:8090
 
 # 登录成功后把返回的 token 粘到这里（很长的一串，以 eyJ 开头）
-@adminToken = eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi6LaF57qn566h55CG5ZGYIiwiaWQiOjEsInR5cGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiYWRtaW4iLCJpYXQiOjE3OTczMTkxNDEsImV4cCI6MTc5NzkyMzk0MX0.LLjTgvPTpKAqrpAC8Mfz9n8LrEH1MtoIsydKOO_2KG8
-@userToken = eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi6LaF57qn566h55CG5ZGYIiwiaWQiOjEsInR5cGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiYWRtaW4iLCJpYXQiOjE3OTczMTkxNDEsImV4cCI6MTc5NzkyMzk0MX0.LLjTgvPTpKAqrpAC8Mfz9n8LrEH1MtoIsydKOO_2KG8
+@adminToken = eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi6LaF57qn566h55CG5ZGYIiwiaWQiOjEsInR5cGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiYWRtaW4iLCJpYXQiOjE3OTc0ODk1NDEsImV4cCI6MTc5ODA5NDM0MX0.8gHOONf-h_Jipj2TOaFzoODjp8ePNuhY5Q3dRzS2b1s
+@userToken = eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi6LaF57qn566h55CG5ZGYIiwiaWQiOjEsInR5cGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiYWRtaW4iLCJpYXQiOjE3OTc0ODk1NDEsImV4cCI6MTc5ODA5NDM0MX0.8gHOONf-h_Jipj2TOaFzoODjp8ePNuhY5Q3dRzS2b1s
 
 
 ### 1. 管理端登录 —— 账号密码正确
@@ -223,3 +223,5 @@ Authorization: Bearer {{adminToken}}
 Content-Type: application/json
 
 []
+
+

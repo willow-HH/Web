@@ -99,12 +99,6 @@ public class EmployeeService {
     }
 
     // 3. 批量停用
-    public void batchDisable(List<Long> idList) {
-        if (idList == null || idList.isEmpty()) {
-            throw new BusinessException("id列表不能为空");
-        }
-        employeeMapper.batchDisable(idList);
-    }
 
     public void save(Employee employee) {
         if (!StringUtils.hasText(employee.getUsername())) {
@@ -146,4 +140,15 @@ public class EmployeeService {
         update.setPassword(passwordEncoder.encode(newPwd));
         employeeMapper.update(update);
     }
+
+    public void batchDisable(List<Long> ids) {
+        // 可以在这里加校验：空数组抛异常
+        if (ids == null || ids.isEmpty()) {
+            throw new BusinessException("id 列表不能为空");
+        }
+        employeeMapper.batchDisable(ids);
+    }
+
+
+
 }
